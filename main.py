@@ -1,5 +1,6 @@
 from flask import Flask, request, send_file
 from yt_dlp import YoutubeDL
+from flask_cors import CORS 
 import os
 
 app = Flask(__name__)
@@ -32,3 +33,5 @@ def download():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
+
+CORS(app)  # 👈 habilita CORS para todas as rotas
